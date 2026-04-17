@@ -1,0 +1,213 @@
+2026-01-21 16:03:07,313 - INFO - Step 1: Creating dataset
+2026-01-21 16:03:07,313 - INFO - Creating dataset with ground truth labels...
+2026-01-21 16:03:07,314 - INFO - Dataset created: 800 samples, 6 features
+2026-01-21 16:03:07,315 - INFO - True cluster distribution: (array([0, 1, 2, 3]), array([200, 200, 200, 200]))
+2026-01-21 16:03:07,316 - INFO - Step 2: Preprocessing data
+2026-01-21 16:03:07,316 - INFO - Preprocessing data...
+2026-01-21 16:03:07,318 - INFO - Training set: (640, 6), Test set: (160, 6)
+2026-01-21 16:03:07,319 - INFO - Step 3: Hyperparameter tuning
+2026-01-21 16:03:07,319 - INFO - Step 4: Training model
+2026-01-21 16:03:07,319 - INFO - Training K-Means with convergence tracking...
+2026-01-21 16:03:07,546 - INFO - Convergence reached at iteration 2
+2026-01-21 16:03:07,547 - INFO - Step 5: Evaluating model
+2026-01-21 16:03:07,547 - INFO - Evaluating model performance...
+2026-01-21 16:03:07,570 - ERROR - Error in main execution: Found input variables with inconsistent numbers of samples: [640, 160]
+Traceback (most recent call last):
+  File "D:\k_mean_vdz\kmeans_complete.py", line 562, in main
+    metrics = project.evaluate_model()
+  File "D:\k_mean_vdz\kmeans_complete.py", line 278, in evaluate_model
+    test_metrics = self.calculate_clustering_accuracy(self.y_test, test_labels)
+  File "D:\k_mean_vdz\kmeans_complete.py", line 151, in calculate_clustering_accuracy
+    metrics['silhouette_score'] = silhouette_score(self.X_train, y_pred) if len(np.unique(y_pred)) > 1 else -1
+                                  ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 213, in wrapper
+    return func(*args, **kwargs)
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\sklearn\metrics\cluster\_unsupervised.py", line 141, in silhouette_score
+    return np.mean(silhouette_samples(X, labels, metric=metric, **kwds))
+                   ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\sklearn\utils\_param_validation.py", line 186, in wrapper
+    return func(*args, **kwargs)
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\sklearn\metrics\cluster\_unsupervised.py", line 279, in silhouette_samples
+    X, labels = check_X_y(X, labels, accept_sparse=["csr"])
+                ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\sklearn\utils\validation.py", line 1320, in check_X_y
+    check_consistent_length(X, y)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\sklearn\utils\validation.py", line 457, in check_consistent_length
+    raise ValueError(
+    ...<2 lines>...
+    )
+ValueError: Found input variables with inconsistent numbers of samples: [640, 160]
+2026-01-21 16:03:55,008 - INFO - Step 1: Creating dataset
+2026-01-21 16:03:55,008 - INFO - Creating dataset with ground truth labels...
+2026-01-21 16:03:55,009 - INFO - Dataset created: 800 samples, 6 features
+2026-01-21 16:03:55,010 - INFO - True cluster distribution: (array([0, 1, 2, 3]), array([200, 200, 200, 200]))
+2026-01-21 16:03:55,010 - INFO - Step 2: Preprocessing data
+2026-01-21 16:03:55,011 - INFO - Preprocessing data...
+2026-01-21 16:03:55,014 - INFO - Training set: (640, 6), Test set: (160, 6)
+2026-01-21 16:03:55,015 - INFO - Step 3: Hyperparameter tuning
+2026-01-21 16:03:55,015 - INFO - Step 4: Training model
+2026-01-21 16:03:55,015 - INFO - Training K-Means with convergence tracking...
+2026-01-21 16:03:55,201 - INFO - Convergence reached at iteration 2
+2026-01-21 16:03:55,202 - INFO - Step 5: Evaluating model
+2026-01-21 16:03:55,202 - INFO - Evaluating model performance...
+2026-01-21 16:03:55,230 - INFO - Step 6: Creating visualizations
+2026-01-21 16:03:55,231 - INFO - Creating learning curves...
+2026-01-21 16:03:56,566 - ERROR - Error in main execution: [Errno 2] No such file or directory: 'visualizations/learning_curves.png'
+Traceback (most recent call last):
+  File "D:\k_mean_vdz\kmeans_complete.py", line 566, in main
+    project.plot_learning_curves()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\k_mean_vdz\kmeans_complete.py", line 382, in plot_learning_curves
+    plt.savefig('visualizations/learning_curves.png', dpi=150, bbox_inches='tight')
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\matplotlib\pyplot.py", line 1228, in savefig
+    res = fig.savefig(*args, **kwargs)  # type: ignore[func-returns-value]
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\matplotlib\figure.py", line 3395, in savefig
+    self.canvas.print_figure(fname, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\matplotlib\backend_bases.py", line 2204, in print_figure
+    result = print_method(
+        filename,
+    ...<3 lines>...
+        bbox_inches_restore=_bbox_inches_restore,
+        **kwargs)
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\matplotlib\backend_bases.py", line 2054, in <lambda>
+    print_method = functools.wraps(meth)(lambda *args, **kwargs: meth(
+                                                                 ~~~~^
+        *args, **{k: v for k, v in kwargs.items() if k not in skip}))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\matplotlib\backends\backend_agg.py", line 496, in print_png
+    self._print_pil(filename_or_obj, "png", pil_kwargs, metadata)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\matplotlib\backends\backend_agg.py", line 445, in _print_pil
+    mpl.image.imsave(
+    ~~~~~~~~~~~~~~~~^
+        filename_or_obj, self.buffer_rgba(), format=fmt, origin="upper",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dpi=self.figure.dpi, metadata=metadata, pil_kwargs=pil_kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\matplotlib\image.py", line 1676, in imsave
+    image.save(fname, **pil_kwargs)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "D:\k_mean_vdz\.venv\Lib\site-packages\PIL\Image.py", line 2585, in save
+    fp = builtins.open(filename, "w+b")
+FileNotFoundError: [Errno 2] No such file or directory: 'visualizations/learning_curves.png'
+2026-01-21 16:04:11,535 - INFO - Step 1: Creating dataset
+2026-01-21 16:04:11,535 - INFO - Creating dataset with ground truth labels...
+2026-01-21 16:04:11,536 - INFO - Dataset created: 800 samples, 6 features
+2026-01-21 16:04:11,537 - INFO - True cluster distribution: (array([0, 1, 2, 3]), array([200, 200, 200, 200]))
+2026-01-21 16:04:11,537 - INFO - Step 2: Preprocessing data
+2026-01-21 16:04:11,538 - INFO - Preprocessing data...
+2026-01-21 16:04:11,541 - INFO - Training set: (640, 6), Test set: (160, 6)
+2026-01-21 16:04:11,541 - INFO - Step 3: Hyperparameter tuning
+2026-01-21 16:04:11,541 - INFO - Step 4: Training model
+2026-01-21 16:04:11,541 - INFO - Training K-Means with convergence tracking...
+2026-01-21 16:04:11,769 - INFO - Convergence reached at iteration 2
+2026-01-21 16:04:11,771 - INFO - Step 5: Evaluating model
+2026-01-21 16:04:11,771 - INFO - Evaluating model performance...
+2026-01-21 16:04:11,801 - INFO - Step 6: Creating visualizations
+2026-01-21 16:04:11,802 - INFO - Creating learning curves...
+2026-01-21 16:05:50,385 - INFO - Learning curves saved to visualizations/learning_curves.png
+2026-01-21 16:05:50,387 - INFO - Step 7: Saving results
+2026-01-21 16:05:50,387 - INFO - Saving model and results...
+2026-01-21 16:05:50,412 - ERROR - Error in main execution: 'charmap' codec can't encode character '\u2264' in position 1785: character maps to <undefined>
+Traceback (most recent call last):
+  File "D:\k_mean_vdz\kmeans_complete.py", line 570, in main
+    project.save_model_and_results()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "D:\k_mean_vdz\kmeans_complete.py", line 425, in save_model_and_results
+    f.write(report)
+    ~~~~~~~^^^^^^^^
+  File "C:\Users\siva2\AppData\Local\Programs\Python\Python313\Lib\encodings\cp1252.py", line 19, in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'charmap' codec can't encode character '\u2264' in position 1785: character maps to <undefined>
+2026-01-21 16:06:01,691 - INFO - Step 1: Creating dataset
+2026-01-21 16:06:01,691 - INFO - Creating dataset with ground truth labels...
+2026-01-21 16:06:01,692 - INFO - Dataset created: 800 samples, 6 features
+2026-01-21 16:06:01,692 - INFO - True cluster distribution: (array([0, 1, 2, 3]), array([200, 200, 200, 200]))
+2026-01-21 16:06:01,693 - INFO - Step 2: Preprocessing data
+2026-01-21 16:06:01,693 - INFO - Preprocessing data...
+2026-01-21 16:06:01,694 - INFO - Training set: (640, 6), Test set: (160, 6)
+2026-01-21 16:06:01,694 - INFO - Step 3: Hyperparameter tuning
+2026-01-21 16:06:01,694 - INFO - Step 4: Training model
+2026-01-21 16:06:01,695 - INFO - Training K-Means with convergence tracking...
+2026-01-21 16:06:01,890 - INFO - Convergence reached at iteration 2
+2026-01-21 16:06:01,891 - INFO - Step 5: Evaluating model
+2026-01-21 16:06:01,891 - INFO - Evaluating model performance...
+2026-01-21 16:06:01,913 - INFO - Step 6: Creating visualizations
+2026-01-21 16:06:01,913 - INFO - Creating learning curves...
+2026-01-21 16:06:06,578 - INFO - Learning curves saved to visualizations/learning_curves.png
+2026-01-21 16:06:06,579 - INFO - Step 7: Saving results
+2026-01-21 16:06:06,579 - INFO - Saving model and results...
+2026-01-21 16:06:06,603 - INFO - Model saved to: models/kmeans_model.pkl
+2026-01-21 16:06:06,603 - INFO - Metrics saved to: results/accuracy_metrics.json
+2026-01-21 16:06:06,604 - INFO - Training history saved to: results/training_history.csv
+2026-01-21 16:06:06,606 - INFO - Report saved to: reports/model_report.txt
+2026-01-21 16:07:10,412 - INFO - Step 1: Creating dataset
+2026-01-21 16:07:10,413 - INFO - Creating dataset with ground truth labels...
+2026-01-21 16:07:10,413 - INFO - Dataset created: 800 samples, 6 features
+2026-01-21 16:07:10,414 - INFO - True cluster distribution: (array([0, 1, 2, 3]), array([200, 200, 200, 200]))
+2026-01-21 16:07:10,414 - INFO - Step 2: Preprocessing data
+2026-01-21 16:07:10,414 - INFO - Preprocessing data...
+2026-01-21 16:07:10,415 - INFO - Training set: (640, 6), Test set: (160, 6)
+2026-01-21 16:07:10,415 - INFO - Step 3: Hyperparameter tuning
+2026-01-21 16:07:10,416 - INFO - Step 4: Training model
+2026-01-21 16:07:10,416 - INFO - Training K-Means with convergence tracking...
+2026-01-21 16:07:10,581 - INFO - Convergence reached at iteration 2
+2026-01-21 16:07:10,582 - INFO - Step 5: Evaluating model
+2026-01-21 16:07:10,582 - INFO - Evaluating model performance...
+2026-01-21 16:07:10,606 - INFO - Step 6: Creating visualizations
+2026-01-21 16:07:10,606 - INFO - Creating learning curves...
+2026-01-21 16:07:15,245 - INFO - Learning curves saved to visualizations/learning_curves.png
+2026-01-21 16:07:15,246 - INFO - Step 7: Saving results
+2026-01-21 16:07:15,246 - INFO - Saving model and results...
+2026-01-21 16:07:15,260 - INFO - Model saved to: models/kmeans_model.pkl
+2026-01-21 16:07:15,261 - INFO - Metrics saved to: results/accuracy_metrics.json
+2026-01-21 16:07:15,262 - INFO - Training history saved to: results/training_history.csv
+2026-01-21 16:07:15,262 - INFO - Report saved to: reports/model_report.txt
+2026-01-21 17:44:08,916 - INFO - Step 1: Creating dataset
+2026-01-21 17:44:08,917 - INFO - Creating dataset with ground truth labels...
+2026-01-21 17:44:08,919 - INFO - Dataset created: 800 samples, 6 features
+2026-01-21 17:44:08,922 - INFO - True cluster distribution: (array([0, 1, 2, 3]), array([200, 200, 200, 200]))
+2026-01-21 17:44:08,922 - INFO - Step 2: Preprocessing data
+2026-01-21 17:44:08,923 - INFO - Preprocessing data...
+2026-01-21 17:44:08,928 - INFO - Training set: (640, 6), Test set: (160, 6)
+2026-01-21 17:44:08,928 - INFO - Step 3: Hyperparameter tuning
+2026-01-21 17:44:08,929 - INFO - Step 4: Training model
+2026-01-21 17:44:08,929 - INFO - Training K-Means with convergence tracking...
+2026-01-21 17:44:09,214 - INFO - Convergence reached at iteration 2
+2026-01-21 17:44:09,216 - INFO - Step 5: Evaluating model
+2026-01-21 17:44:09,216 - INFO - Evaluating model performance...
+2026-01-21 17:44:09,260 - INFO - Step 6: Creating visualizations
+2026-01-21 17:44:09,261 - INFO - Creating learning curves...
+2026-01-21 17:44:17,909 - INFO - Learning curves saved to visualizations/learning_curves.png
+2026-01-21 17:44:17,910 - INFO - Step 7: Saving results
+2026-01-21 17:44:17,910 - INFO - Saving model and results...
+2026-01-21 17:44:17,953 - INFO - Model saved to: models/kmeans_model.pkl
+2026-01-21 17:44:17,954 - INFO - Metrics saved to: results/accuracy_metrics.json
+2026-01-21 17:44:17,955 - INFO - Training history saved to: results/training_history.csv
+2026-01-21 17:44:17,955 - INFO - Report saved to: reports/model_report.txt
+2026-01-21 18:06:19,734 - INFO - Step 1: Creating dataset
+2026-01-21 18:06:19,735 - INFO - Creating dataset with ground truth labels...
+2026-01-21 18:06:19,737 - INFO - Dataset created: 800 samples, 6 features
+2026-01-21 18:06:19,740 - INFO - True cluster distribution: (array([0, 1, 2, 3]), array([200, 200, 200, 200]))
+2026-01-21 18:06:19,740 - INFO - Step 2: Preprocessing data
+2026-01-21 18:06:19,741 - INFO - Preprocessing data...
+2026-01-21 18:06:19,745 - INFO - Training set: (640, 6), Test set: (160, 6)
+2026-01-21 18:06:19,745 - INFO - Step 3: Hyperparameter tuning
+2026-01-21 18:06:19,746 - INFO - Step 4: Training model
+2026-01-21 18:06:19,746 - INFO - Training K-Means with convergence tracking...
+2026-01-21 18:06:20,034 - INFO - Convergence reached at iteration 2
+2026-01-21 18:06:20,035 - INFO - Step 5: Evaluating model
+2026-01-21 18:06:20,035 - INFO - Evaluating model performance...
+2026-01-21 18:06:20,063 - INFO - Step 6: Creating visualizations
+2026-01-21 18:06:20,064 - INFO - Creating learning curves...
+2026-01-21 18:06:45,125 - INFO - Learning curves saved to visualizations/learning_curves.png
+2026-01-21 18:06:45,126 - INFO - Step 7: Saving results
+2026-01-21 18:06:45,129 - INFO - Saving model and results...
+2026-01-21 18:06:45,143 - INFO - Model saved to: models/kmeans_model.pkl
+2026-01-21 18:06:45,144 - INFO - Metrics saved to: results/accuracy_metrics.json
+2026-01-21 18:06:45,144 - INFO - Training history saved to: results/training_history.csv
+2026-01-21 18:06:45,144 - INFO - Report saved to: reports/model_report.txt

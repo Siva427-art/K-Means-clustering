@@ -1,0 +1,74 @@
+{
+    "training": {
+        "adjusted_rand_score": 1.0,
+        "adjusted_mutual_info_score": 1.0,
+        "homogeneity_score": 1.0,
+        "completeness_score": 1.0,
+        "v_measure_score": 1.0,
+        "fowlkes_mallows_score": 1.0,
+        "silhouette_score": 0.5467862128589138,
+        "davies_bouldin_score": 0.683431021816006,
+        "calinski_harabasz_score": 748.0604367490305
+    },
+    "testing": {
+        "adjusted_rand_score": 1.0,
+        "adjusted_mutual_info_score": 1.0,
+        "homogeneity_score": 1.0,
+        "completeness_score": 1.0,
+        "v_measure_score": 1.0,
+        "fowlkes_mallows_score": 1.0,
+        "silhouette_score": 0.550105277507695,
+        "davies_bouldin_score": 0.6724123157702069,
+        "calinski_harabasz_score": 189.36158511159562
+    },
+    "model_parameters": {
+        "algorithm": "lloyd",
+        "copy_x": true,
+        "init": [
+            [
+                -0.972702038371531,
+                0.9848181548155023,
+                0.5208083794905712,
+                -1.3662489521518437,
+                0.07117587247505591,
+                -0.15873642796482343
+            ],
+            [
+                0.9846383733400103,
+                0.9992779564096459,
+                1.3004662332989385,
+                0.2627706809991808,
+                -0.10049556782412031,
+                1.3122888336143583
+            ],
+            [
+                0.9704787242349096,
+                -0.9823382567294676,
+                -0.5218497301964939,
+                1.3555547202769287,
+                -0.07854140407352404,
+                0.14777416413873018
+            ],
+            [
+                -0.982091816932464,
+                -0.9412217554079735,
+                -1.243917266667228,
+                -0.2859147055351677,
+                0.10683247093758376,
+                -1.2663578183445565
+            ]
+        ],
+        "max_iter": 3,
+        "n_clusters": 4,
+        "n_init": 1,
+        "random_state": 42,
+        "tol": 0.0001,
+        "verbose": 0
+    },
+    "convergence_info": {
+        "final_iteration": 2,
+        "final_inertia": 847.9466175657112,
+        "total_centroid_movement": 0.18862939195590606,
+        "convergence_rate": 0.13333333333333333
+    }
+}
