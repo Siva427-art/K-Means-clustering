@@ -1,0 +1,7 @@
+1. data collection
+2. Data cleaning
+3. feature extraction
+4. standardizattion
+5. splitting
+6. train
+7. test
